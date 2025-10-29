@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Student Portal - Future Ready</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for Neon Theme */
+        :root {
+            --primary-color: #00eaff;       /* Neon Blue */
+            --secondary-color: #ff0099;     /* Neon Pink/Magenta */
+            --background-dark: #0a0a1a;     /* Very Dark Blue/Black */
+            --text-light: #e0e0ff;
+            --card-bg: rgba(18, 18, 40, 0.7);
+            --border-glow: 0 0 10px rgba(0, 234, 255, 0.6);
+        }
+
+        /* Basic Reset and Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            /* Subtle background pattern for tech feel */
+            background-image: radial-gradient(circle at center, rgba(0, 234, 255, 0.05) 1px, transparent 1px),
+                              radial-gradient(circle at center, rgba(255, 0, 153, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Header and Navigation (Updated for Blur and Center Logo) */
+        .header {
+            display: flex;
+            justify-content: center; /* Center the logo */
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.3); /* More transparent background */
+            /* Glassmorphism/Blur Effect */
+            backdrop-filter: blur(10px); 
+            border-bottom: 2px solid var(--primary-color);
+            box-shadow: 0 0 15px rgba(0, 234, 255, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-text {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 0 0 8px var(--primary-color);
+        }
+        
+        /* The authentication buttons are now hidden in the header */
+        .auth-buttons {
+            display: none; 
+        }
+
+        /* Buttons Styling */
+        .btn {
+            padding: 12px 25px; /* Slightly larger buttons */
+            border: 2px solid var(--primary-color);
+            background-color: transparent;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: var(--border-glow);
+            margin: 0 15px; /* Space between buttons */
+            font-size: 1.1em;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: var(--background-dark);
+            text-shadow: none;
+            box-shadow: 0 0 20px var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .login-btn {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(255, 0, 153, 0.6);
+        }
+
+        .login-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--background-dark);
+            box-shadow: 0 0 20px var(--secondary-color);
+        }
+
+        /* Hero Section (Main Landing Area) */
+        .hero-section {
+            padding: 100px 5%;
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px var(--primary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            margin-bottom: 50px; /* Increased space before CTA buttons */
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(224, 224, 255, 0.8);
+        }
+
+        /* Details/Features Section */
+        .details-section {
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .details-section h2 {
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            text-shadow: 0 0 5px var(--secondary-color);
+            border-bottom: 1px dashed var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 234, 255, 0.3);
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 25px var(--secondary-color);
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .feature-card .icon {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 234, 255, 0.3);
+            font-size: 0.9em;
+            color: rgba(224, 224, 255, 0.6);
+        }
+
+        .status-online {
+            color: #4CAF50; /* Green indicator */
+            font-weight: 700;
+            text-shadow: 0 0 5px #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <span class="logo-text">⚡️ NEXUS PORTAL</span>
+        </div>
+        <nav class="auth-buttons">
+            </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <h1 id="greeting-header">Your Gateway to Digital Academia.</h1>
+            <p>Access your courses, grades, schedules, and personalized learning matrix in a seamless, hyper-efficient interface.</p>
+            
+            <div class="cta-buttons">
+                <a href="signup.html" class="btn" style="text-decoration: none; display: inline-block;">SIGN UP</a>
+                <button class="btn login-btn" onclick="portalAlert('Accessing Secure User Login Protocol...')">LOG IN</button>
+            </div>
+        </div>
+    </main>
+
+    
+    
+    <section class="details-section">
+        <h2>PORTAL FEATURES // SYSTEM OVERVIEW</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3><i class="icon">📈</i> Real-time Grades</h3>
+                <p>Track your academic progress with instant updates and predictive analytics.</p>
+            </div>
+            <div class="feature-card">
+                <h3><i class="icon">🗓️</i> Integrated Scheduler</h3>
+                <p>Seamlessly sync your classes, exams, and project deadlines across all devices.</p>
+            </div>
+            <div class="feature-card">
+                <h3><i class="icon">🧠</i> AI Learning Paths</h3>
+                <p>Personalized curriculum recommendations driven by advanced machine learning models.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2077 Nexus Student Corporation. All Rights Reserved. | System Status: <span class="status-online">ONLINE</span></p>
+    </footer>
+
+    <script>
+        // JS Function to generate a simple, futuristic greeting based on the time
+        function generateGreeting() {
+            const date = new Date();
+            const hour = date.getHours();
+            let greeting = "Welcome to Nexus.";
+
+            if (hour < 5 || hour >= 22) {
+                greeting = "NEXUS NIGHT PROTOCOL ACTIVATED.";
+            } else if (hour >= 5 && hour < 12) {
+                greeting = "GOOD MORNING, INITIATING ACADEMIC SEQUENCE.";
+            } else if (hour >= 12 && hour < 17) {
+                greeting = "GOOD AFTERNOON, ACCESSING DATA STREAMS.";
+            } else {
+                greeting = "GOOD EVENING, REVIEWING DAILY LOGS.";
+            }
+            
+            // Set the dynamic greeting on the main header
+            document.getElementById('greeting-header').textContent = greeting;
+        }
+
+        // Basic Alert for button clicks (since no backend exists)
+        function portalAlert(message) {
+            alert("SYSTEM MESSAGE: " + message);
+        }
+
+        // Run the greeting function when the page loads
+        generateGreeting();
+    </script>
+</body>
+</html>

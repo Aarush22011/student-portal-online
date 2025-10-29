@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Portal - Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00eaff;
+            --secondary-color: #ff0099;
+            --background-dark: #0a0a1a;
+            --text-light: #e0e0ff;
+            --input-bg: rgba(0, 234, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: radial-gradient(circle at center, rgba(0, 234, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .signup-container {
+            background: rgba(18, 18, 40, 0.85);
+            padding: 40px;
+            border-radius: 12px;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.4);
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(5px);
+        }
+
+        .signup-container h2 {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px var(--secondary-color);
+            font-size: 1.8em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--primary-color);
+            border-radius: 4px;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        #schoolCode {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 15px rgba(255, 0, 153, 0.5);
+            outline: none;
+        }
+
+        /* Class and Division Dynamic Fields */
+        #classesContainer {
+            border: 1px dashed var(--secondary-color);
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        .class-group {
+            margin-bottom: 15px; /* Space between different classes */
+            padding-bottom: 15px;
+            border-bottom: 1px dotted rgba(255, 0, 153, 0.3);
+        }
+        
+        .class-division-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 5px;
+            align-items: center;
+        }
+
+        .class-division-row input[name*='class'] {
+            flex-grow: 1;
+            max-width: 120px; /* Make class input narrower */
+        }
+        
+        .class-division-row input[name*='division'] {
+            flex-grow: 2;
+        }
+        
+        .class-division-row .remove-btn {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .class-division-row .remove-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--background-dark);
+        }
+
+        /* Class Control Buttons */
+        .class-controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .class-controls button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.3s;
+            text-transform: uppercase;
+            font-size: 0.85em;
+        }
+        
+        .add-class-btn {
+            background: var(--primary-color);
+            color: var(--background-dark);
+            flex-grow: 1;
+        }
+
+        .add-division-btn {
+            background: var(--secondary-color);
+            color: var(--background-dark);
+            flex-grow: 1;
+        }
+        
+        .add-class-btn:hover {
+             background: #4de6ff;
+             box-shadow: 0 0 10px var(--primary-color);
+        }
+        
+        .add-division-btn:hover {
+            background: #ff4dbe;
+            box-shadow: 0 0 10px var(--secondary-color);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: var(--background-dark);
+            border: 2px solid var(--primary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--primary-color);
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--background-dark);
+            color: var(--primary-color);
+            box-shadow: 0 0 30px var(--primary-color);
+        }
+        
+        /* Error Message Style */
+        .error-message {
+            color: var(--secondary-color);
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h2>:: NEXUS ACADEMIA REGISTRATION ::</h2>
+        
+        <form id="signupForm" onsubmit="return validateAndSubmit(event)">
+            
+            <div class="form-group">
+                <label for="schoolName">School Name</label>
+                <input type="text" id="schoolName" name="schoolName" required placeholder="e.g., Cybernetic High School">
+            </div>
+
+            <div class="form-group">
+                <label for="schoolCode">Unique School Code (Format: XX-00)</label>
+                <input type="text" id="schoolCode" name="schoolCode" required maxlength="5" pattern="[A-Z]{2}-[0-9]{2}" placeholder="e.g., HX-02">
+                <div class="error-message" id="codeError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Academic Structure (Classes & Divisions)</label>
+                <div id="classesContainer">
+                    <div class="class-group" id="class-group-1">
+                        <div class="class-division-row">
+                            <input type="text" name="class-1" placeholder="Class (e.g., 10)" required>
+                            <input type="text" name="division-1[]" placeholder="Division (e.g., A)" required 
+                                   oninput="this.value = this.value.toUpperCase()" pattern="[A-Z]" title="Division must be a capital letter (A-Z)">
+                        </div>
+                        <div class="class-controls">
+                            <button type="button" class="add-division-btn" onclick="addDivisionField('class-group-1')">Add Only Division</button>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="add-class-btn" style="width: 100%; margin-top: 20px;" onclick="addClassField()">Add Another Class</button>
+            </div>
+
+            <div class="form-group">
+                <label for="studentCode">Master Student Access Code</label>
+                <input type="password" id="studentCode" name="studentCode" required placeholder="S-ACCESS-KEY">
+            </div>
+            
+            <div class="form-group">
+                <label for="teacherCode">Master Teacher Access Code</label>
+                <input type="password" id="teacherCode" name="teacherCode" required placeholder="T-ACCESS-KEY">
+            </div>
+
+            <div class="form-group">
+                <label for="adminCode">Master Admin/Principal Access Code</label>
+                <input type="password" id="adminCode" name="adminCode" required placeholder="A-ACCESS-KEY">
+            </div>
+
+            <button type="submit" class="submit-btn">INITIATE PORTAL CONSTRUCTION</button>
+        </form>
+        <p style="text-align:center; margin-top: 20px;"><a href="index.html" style="color:var(--primary-color); text-decoration: none; font-size: 0.9em;">Back to Portal Login</a></p>
+    </div>
+
+    <script>
+        let classCount = 1;
+
+        // Function to add a NEW class group (with one class and one division)
+        function addClassField() {
+            classCount++;
+            const container = document.getElementById('classesContainer');
+            const newGroupId = `class-group-${classCount}`;
+            
+            const newGroup = document.createElement('div');
+            newGroup.className = 'class-group';
+            newGroup.id = newGroupId;
+            newGroup.innerHTML = `
+                <div class="class-division-row">
+                    <input type="text" name="class-${classCount}" placeholder="Class (e.g., ${classCount})" required>
+                    <input type="text" name="division-${classCount}[]" placeholder="Division (e.g., A)" required 
+                           oninput="this.value = this.value.toUpperCase()" pattern="[A-Z]" title="Division must be a capital letter (A-Z)">
+                    <button type="button" class="remove-btn" onclick="removeField(this.closest('.class-group'))">-</button>
+                </div>
+                <div class="class-controls">
+                    <button type="button" class="add-division-btn" onclick="addDivisionField('${newGroupId}')">Add Only Division</button>
+                </div>
+            `;
+            container.appendChild(newGroup);
+        }
+        
+        // Function to add ONLY a new division to an existing class group
+        function addDivisionField(groupId) {
+            const classGroup = document.getElementById(groupId);
+            const classNumber = groupId.split('-').pop(); // Extracts the number (e.g., '1' from 'class-group-1')
+            
+            // Create a new row for the division
+            const newDivisionRow = document.createElement('div');
+            newDivisionRow.className = 'class-division-row';
+            newDivisionRow.innerHTML = `
+                <div style="flex-grow: 1; max-width: 120px; visibility: hidden;">&nbsp;</div>
+                <input type="text" name="division-${classNumber}[]" placeholder="Division (e.g., B)" required 
+                       oninput="this.value = this.value.toUpperCase()" pattern="[A-Z]" title="Division must be a capital letter (A-Z)">
+                <button type="button" class="remove-btn" onclick="removeField(this.closest('.class-division-row'))">-</button>
+            `;
+
+            // Insert the new row BEFORE the control buttons
+            const controls = classGroup.querySelector('.class-controls');
+            classGroup.insertBefore(newDivisionRow, controls);
+        }
+
+        // Function to remove a field (either a division row or a whole class group)
+        function removeField(element) {
+            // Ensure we don't remove the *last* class group
+            if (element.classList.contains('class-group') && document.querySelectorAll('.class-group').length <= 1) {
+                alert("You must define at least one Class.");
+                return;
+            }
+            element.remove();
+        }
+
+        // Function to handle client-side validation and form submission (placeholder)
+        function validateAndSubmit(event) {
+            // 1. Client-Side Code Format Validation
+            const schoolCodeInput = document.getElementById('schoolCode');
+            const codeError = document.getElementById('codeError');
+            const codeRegex = /^[A-Z]{2}-[0-9]{2}$/;
+
+            if (!codeRegex.test(schoolCodeInput.value)) {
+                codeError.textContent = "Error: Code must be in the format XX-00 (e.g., AB-12).";
+                schoolCodeInput.focus();
+                event.preventDefault(); 
+                return false;
+            }
+            codeError.textContent = ""; 
+
+            // 2. Submission Placeholder
+            event.preventDefault(); 
+            
+            // Data collection (simplified)
+            const formData = new FormData(document.getElementById('signupForm'));
+            const data = {};
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            console.log('Form Data Ready for MongoDB Submission:', data);
+            
+            alert('Registration data collected. Connect this form to a backend server (Node.js/Python) to securely save data to MongoDB and enforce unique code checking.');
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
